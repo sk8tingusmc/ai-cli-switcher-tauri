@@ -1,0 +1,86 @@
+[package]
+name = "ai-cli-switcher"
+version = "2.0.0"
+description = "A lightweight Rust/Tauri desktop application to switch between AI CLI tools"
+authors = ["Blake"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri core
+tauri = { version = "2", features = [] }
+tauri-plugin-store = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-notification = "2"
+
+# PTY handling
+portable-pty = "0.8"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+futures = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# File watching
+notify = "6"
+
+# System utilities
+which = "6"
+dirs = "5"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# TOML parsing
+toml_edit = "0.22"
+
+# Atomic file operations
+tempfile = "3"
+
+# Process management
+sysinfo = "0.31"
+
+# HTTP client (for Ollama API)
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Glob patterns
+glob = "0.3"
+
+# Token counting
+tiktoken-rs = "0.6"
+
+# ANSI stripping
+strip-ansi-escapes = "0.2"
+
+# Async recursion
+async-recursion = "1"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winuser", "wincon"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
